@@ -1,0 +1,84 @@
+.Main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    min-height: 561px; 
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 6px rgba(65, 100, 19, 0.1);
+    margin: 2px;
+    margin-top: 4px;
+    padding: 20px; 
+    height: 100%;
+
+    .Top {
+        text-align: center;
+        margin-top: 10px;
+
+        h5 {
+            font-size: 2rem;
+            color: #666;
+        }
+    }
+
+    .Profile {
+        display: flex;
+        flex-direction: column; 
+        align-items: center;
+        justify-content: center;
+        width: 100%; 
+        gap: 20px;
+        padding: 20px 10px;
+
+        .Foto {
+            img {
+                width: 150px; 
+                height: 150px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 3px solid rgba(255, 255, 255, 0.6);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            }
+        }
+
+        .Introduction {
+            text-align: center; 
+
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            p {
+                font-size: 0.95rem;
+                max-width: 600px;
+            }
+        }
+    }
+
+    .Carusel {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    @media (min-width: 768px) {
+        .Profile {
+            flex-direction: row; 
+            width: 80%;
+            text-align: left;
+
+            .Introduction {
+                text-align: left;
+                
+                h1 {
+                    font-size: 2.5rem;
+                }
+            }
+
+            .Foto img {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    }
+}

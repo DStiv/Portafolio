@@ -1,0 +1,239 @@
+::ng-deep body {
+  background-image: none !important;
+  background-color: var(--mat-sys-surface); // Keeps the solid color background
+}
+
+$c-primary: #4f46e5; // Indigo-600
+$c-primary-hover: #4338ca; // Indigo-700
+$c-text-main: #1f2937; // Gray-800
+$c-text-muted: #6b7280; // Gray-500
+$c-bg-surface: #ffffff;
+$c-bg-subtle: #f9fafb; // Gray-50
+$c-border: #e5e7eb; // Gray-200
+
+$radius-lg: 16px;
+$radius-md: 8px;
+$radius-sm: 4px;
+$shadow-soft: 0 10px 40px -10px rgba(0, 0, 0, 0.08);
+
+@mixin title-text {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: $c-text-main;
+}
+
+@mixin body-text {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: $c-text-muted;
+}
+
+.project-showcase {
+  display: grid;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: $c-bg-surface;
+  
+  @media (min-width: 960px) {
+    grid-template-columns: 5fr 7fr; // 40% Image - 60% Content
+    gap: 4rem;
+    align-items: start; 
+  }
+
+  .project-visual {
+    position: relative;
+    
+    @media (min-width: 960px) {
+      position: sticky;
+      top: 2rem;
+    }
+
+    .img-wrapper {
+      border-radius: $radius-lg;
+      overflow: hidden;
+      box-shadow: $shadow-soft;
+      background-color: $c-bg-subtle;
+      aspect-ratio: 4/3; 
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        display: block;
+      }
+      
+      &:hover img {
+        transform: scale(1.03);
+      }
+    }
+
+    .context-pill {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: $c-bg-subtle;
+      border: 1px solid $c-border;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: $c-text-main;
+      
+      span {
+        color: $c-text-muted;
+        font-weight: 500;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+
+  .project-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    header {
+      .project-title {
+        @include title-text;
+        font-size: clamp(2rem, 4vw, 3rem); 
+        margin-bottom: 0.75rem;
+      }
+
+      .project-brief {
+        @include body-text;
+        font-size: 1.25rem;
+        color: $c-text-main; 
+        border-left: 4px solid $c-primary;
+        padding-left: 1rem;
+      }
+    }
+
+    .project-body {
+      p {
+        @include body-text;
+        margin-bottom: 1.5rem;
+      }
+
+      .btn-visit {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.875rem 1.5rem;
+        background-color: $c-primary;
+        color: white;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: $radius-md;
+        transition: all 0.2s ease;
+        
+        .arrow {
+          transition: transform 0.2s ease;
+        }
+
+        &:hover {
+          background-color: $c-primary-hover;
+          transform: translateY(-2px); 
+          box-shadow: 0 4px 12px rgba($c-primary, 0.3);
+
+          .arrow {
+            transform: translateX(4px);
+          }
+        }
+      }
+    }
+
+    .divider {
+      border: none;
+      height: 1px;
+      background-color: $c-border;
+      width: 100%;
+      margin: 0;
+    }
+
+    .details-section {
+      h3 {
+        @include title-text;
+        font-size: 1.1rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        
+        &::after {
+          content: '';
+          flex: 1;
+          height: 1px;
+          background: $c-border;
+          margin-left: 1rem;
+        }
+      }
+    }
+
+    .achievements-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 1rem;
+
+      li {
+        @include body-text;
+        position: relative;
+        padding-left: 1.75rem;
+
+        &::before {
+          content: '✔'; 
+          position: absolute;
+          left: 0;
+          top: 0;
+          color: $c-primary;
+          font-weight: bold;
+        }
+      }
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+
+      .skill-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.5rem 0.75rem;
+        background-color: $c-bg-subtle;
+        border: 1px solid $c-border;
+        border-radius: $radius-sm;
+        font-size: 0.875rem;
+        transition: border-color 0.2s;
+
+        &:hover {
+          border-color: $c-primary;
+        }
+
+        .name {
+          font-weight: 600;
+          color: $c-text-main;
+        }
+
+        .separator {
+          margin: 0 0.5rem;
+          color: $c-border;
+        }
+
+        .level {
+          color: $c-text-muted;
+          font-size: 0.8em;
+        }
+      }
+    }
+  }
+}

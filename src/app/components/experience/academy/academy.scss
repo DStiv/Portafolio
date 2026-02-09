@@ -1,0 +1,182 @@
+$primary-color: #2c3e50;
+$accent-color: #3498db;
+$card-bg: #ffffff;
+$bg-color: #f4f6f7;
+$text-muted: #69778d;
+
+$visible-card-width: 80%;
+$peek-size: 10%; 
+
+:host {
+  display: block;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0); 
+}
+
+h5 {
+    color: $primary-color;
+    margin: 0;
+}
+
+.academy-slider {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-top: 5px;
+    padding-left: $peek-size;
+    padding-right: $peek-size;
+    padding-bottom: 1rem; 
+    gap: 1.5rem;
+
+    scrollbar-width: none; 
+
+    &::-webkit-scrollbar {
+        display: none; 
+    }
+
+    &::after {
+        content: '';
+        flex: 0 0 $peek-size;
+    }
+}
+
+.academy-card {
+    flex: 0 0 $visible-card-width;
+    scroll-snap-align: center;
+    background: $card-bg;
+    border-radius: 20px;
+    padding: 2rem; 
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    &:hover {
+        transform: translateY(-5px);
+    }
+
+    .card-header {
+        border-bottom: 2px solid #f0f0f0;
+        margin-bottom: 1rem;
+        padding-bottom: 1rem;
+
+        .cert-title {
+            font-size: 1.4rem;
+            color: $primary-color;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .cert-institution {
+            color: $accent-color;
+            font-weight: 600;
+            margin: 0;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    .card-body {
+        flex: 1; 
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        .meta-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1rem;
+
+            .badge {
+                background: $text-muted;
+                color: #fff;
+                padding: 4px 12px;
+                border-radius: 50px;
+                font-size: 0.75rem;
+                font-weight: bold;
+            }
+        }
+
+        .action-area {
+            margin-top: auto;
+            
+            .link-btn {
+                text-decoration: none;
+                color: $accent-color;
+                font-weight: 600;
+                font-size: 0.9rem;
+                border: 1px solid $accent-color;
+                padding: 0.5rem 1rem;
+                border-radius: 8px;
+                transition: all 0.2s ease;
+                display: inline-block;
+
+                &:hover {
+                    background-color: $accent-color;
+                    color: white;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 1200px) {
+    .academy-card {
+        flex: 0 0 90%; 
+        padding: 1.5rem;
+
+        .card-header .cert-title {
+            font-size: 1.2rem;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .academy-slider {
+        gap: 1rem;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .academy-card {
+        flex: 0 0 95%; 
+        padding: 1.2rem;
+
+        .card-header {
+            .cert-title {
+                font-size: 1.1rem;
+            }
+            .cert-institution {
+                font-size: 0.95rem;
+            }
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .academy-slider {
+        gap: 0.5rem;
+        padding-left: 2%;
+        padding-right: 2%;
+    }
+
+    .academy-card {
+        border-radius: 12px;
+        padding: 1rem;
+        min-height: 200px; 
+
+        .card-header {
+            .cert-title {
+                font-size: 1rem;
+            }
+            .cert-institution {
+                font-size: 0.9rem;
+            }
+        }
+    }
+}

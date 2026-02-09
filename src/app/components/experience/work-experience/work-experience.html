@@ -1,0 +1,55 @@
+<section class="experience-slider">
+    @for (experience of experiences.mockExperienceInfo().experience; track $index) {
+    <article class="experience-card">
+
+        <header class="card-header">
+            <div class="company-info">
+                <h3 class="position">{{ experience.position }}</h3>
+                <a href="{{ experience.companyUrl }}" class="company-link" target="_blank" rel="noopener">
+                    <h4>{{ experience.company }}</h4>
+                </a>
+            </div>
+            <div class="meta-badges">
+                <span class="badge mode">{{ experience.mode }}</span>
+                <span class="badge location">{{ experience.location }}</span>
+            </div>
+        </header>
+
+        <div class="period">
+            <span class="date">{{ experience.startDate | date:'MMM yyyy' }}</span>
+            <span class="separator">&#8594;</span>
+            @if ( experience.endDate === 'Actual' ) {
+            <span class="date">Actual</span>
+            } @else {
+            <span class="date">{{ experience.endDate | date:'MMM yyyy' }}</span>
+            }
+        </div>
+
+        <div class="card-body">
+
+            @if (experience.responsibilities.length > 0) {
+            <div class="section">
+                <h5>Responsabilidades</h5>
+                <ul>
+                    @for (responsibility of experience.responsibilities; track $index) {
+                    <li>{{ responsibility }}</li>
+                    }
+                </ul>
+            </div>
+            }
+
+            @if (experience.achievements.length > 0) {
+            <div class="section">
+                <h5>Logros</h5>
+                <ul class="achievements-list">
+                    @for (achievement of experience.achievements; track $index) {
+                    <li>{{ achievement }}</li>
+                    }
+                </ul>
+            </div>
+            }
+
+        </div>
+    </article>
+    }
+</section>

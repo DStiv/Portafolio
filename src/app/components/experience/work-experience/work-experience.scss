@@ -1,0 +1,198 @@
+$primary-color: #2c3e50;
+$accent-color: #3498db;
+$card-bg: #ffffff;
+$bg-color: #f4f6f7;
+
+$visible-card-width: 80%; 
+$peek-size: 10%;
+
+.company-link {
+    text-decoration: none;
+    display: inline-block;
+  
+    h4 {
+      margin: 0;
+      font-weight: 600;
+      color: #3498db; 
+      position: relative;
+      transition: color 0.25s ease;
+    }
+  
+    h4::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background-color: #3b82f6; 
+      transition: width 0.25s ease;
+    }
+  
+    &:hover h4 {
+      color: #3b82f6;
+    }
+  
+    &:hover h4::after {
+      width: 100%;
+    }
+  
+    &:focus-visible h4 {
+      outline: 2px solid #3b82f6;
+      outline-offset: 4px;
+    }
+  }
+  
+
+h5 {
+    color: $primary-color;
+}
+.experience-slider {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-left: $peek-size;
+    padding-right: $peek-size;
+    gap: 1.5rem;
+
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    &::after {
+        content: '';
+        flex: 0 0 $peek-size;
+    }
+}
+
+.experience-card {
+    flex: 0 0 $visible-card-width;
+    scroll-snap-align: center;
+
+    background: $card-bg;
+    border-radius: 20px;
+    padding: 0.5rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+
+    .period {
+        margin-bottom: 0.5rem;
+    }
+
+    
+
+    .card-header {
+        border-bottom: 2px solid #f0f0f0;
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.5rem;
+
+        .position {
+            font-size: 1.4rem;
+            color: $primary-color;
+            margin: 0;
+        }
+
+        .company, a, h5 {
+            color: $accent-color;
+            font-weight: 600;
+            margin: 0.2rem 0;
+        }
+    }
+
+    .meta-badges {
+        display: flex;
+        flex-wrap: wrap; 
+        gap: 10px;
+        margin-top: 10px;
+
+        .badge {
+            background: #69778d;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+    }
+
+    .card-body {
+        max-height: 300px;
+        overflow-y: auto;
+
+        ul {
+            padding-left: 1.2rem;
+            margin-left: 1rem;
+
+            li {
+                margin-bottom: 0.8rem;
+                line-height: 1.4;
+            }
+        }
+    }
+}
+
+
+@media (max-width: 1200px) {
+    .experience-card {
+        flex: 0 0 90%; 
+        padding: 1.5rem;
+
+        .card-header .position {
+            font-size: 1.2rem;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .experience-slider {
+        gap: 1rem;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .experience-card {
+        flex: 0 0 95%; 
+        padding: 1.2rem;
+
+        .card-header .position {
+            font-size: 1.1rem;
+        }
+
+        .card-header .company {
+            font-size: 0.95rem;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .experience-slider {
+        gap: 0.5rem;
+        padding-left: 2%;
+        padding-right: 2%;
+    }
+
+    .experience-card {
+        border-radius: 12px;
+        padding: 1rem;
+
+        max-height: 400px;
+        overflow-y: scroll;
+
+        .card-header .position {
+            font-size: 1rem;
+        }
+
+        .card-header .company {
+            font-size: 0.9rem;
+        }
+
+        .card-body {
+            max-height: none;
+        }
+
+    }
+}

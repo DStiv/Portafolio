@@ -1,0 +1,21 @@
+<div class="carousel-container">
+    <button class="nav-btn prev" (click)="prev()">&#10094;</button>
+
+    <div class="viewport" #viewport>
+        <div class="slider" (touchstart)="onTouchStart($event)" (touchmove)="onTouchMove($event)"
+            (touchend)="onTouchEnd()" [class.animate]="isTransitioning() && !isDragging()"
+            [style.transform]="'translateX(calc(' + (-currentIndex() * (100 / itemsVisible())) + '% + ' + dragOffset() + 'px))'">
+
+            @for (skill of displaySkills(); track $index) {
+            <div class="slide" [style.min-width.%]="100 / itemsVisible()">
+                <div class="circle-wrapper">
+                    <img [src]="skill.icon" [alt]="skill.name" draggable="false">
+                </div>
+                <span class="skill-name">{{ skill.name }}</span>
+            </div>
+            }
+        </div>
+    </div>
+
+    <button class="nav-btn next" (click)="next()">&#10095;</button>
+</div>

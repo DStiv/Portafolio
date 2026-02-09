@@ -1,0 +1,90 @@
+.carousel-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+
+    .viewport {
+        overflow: hidden;
+        width: 100%;
+
+        touch-action: pan-y;
+
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .slider {
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+
+        cursor: grab;
+
+        &:active {
+            cursor: grabbing;
+        }
+
+        &.animate {
+            transition: transform 0.4s ease-in-out;
+        }
+    }
+
+    .slide {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px;
+        box-sizing: border-box;
+
+        .circle-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid #fffefe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(168, 119, 119, 0.05);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+
+            img {
+                width: 50px;
+                height: 50px;
+                object-fit: contain;
+            }
+        }
+
+        &:hover .circle-wrapper {
+            transform: translateY(-5px);
+        }
+
+        .skill-name {
+            margin-top: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+    }
+
+    .nav-btn {
+        cursor: pointer;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        padding: 0 15px;
+        color: #888;
+        z-index: 2;
+
+        &:hover {
+            color: #000;
+        }
+
+        @media (max-width: 450px) {
+            padding: 0 5px;
+        }
+    }
+}

@@ -1,0 +1,10 @@
+<div class="Main">
+    @for (proyect of proyectsInfo.mockProyectsInfo().proyects; track proyect.proyectId) {
+        <div class="Project">
+            <img src="{{ proyect.imageUrl }}" alt="">
+            <h3>{{ proyect.title }}</h3>
+            <p>{{ proyect.breifDescription }}</p>
+            <a [routerLink]="['/proyect', proyect.proyectId]" target="_blank">Ver Proyecto</a>
+        </div>
+    }
+</div>

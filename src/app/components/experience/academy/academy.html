@@ -1,0 +1,27 @@
+<div class="academy-slider">
+    @for (certification of academyInfo; track certification) {
+      <article class="academy-card">
+        
+        <header class="card-header">
+          <h5 class="cert-title">{{ certification.title }}</h5>
+          <p class="cert-institution">{{ certification.institution }}</p>
+        </header>
+  
+        <div class="card-body">
+          
+          <div class="meta-badges">
+            <span class="badge">{{ certification.dateObtained | date:'MMM yyyy' }}</span>
+          </div>
+  
+          @if (certification.credentialUrl) {
+            <div class="action-area">
+              <a [href]="certification.credentialUrl" target="_blank" class="link-btn">
+                Ver Certificado
+              </a>
+            </div>
+          }
+        </div>
+  
+      </article>
+    }
+  </div>

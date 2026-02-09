@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { ViewService } from './core/services/view-service';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +9,10 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('portafolioM');
+  activeView: string = 'home';
+
+  constructor( private viewService: ViewService ) {
+    this.viewService.currentView.subscribe( viewName => {
+      this.activeView = viewName;
+    });}
 }

@@ -1,0 +1,52 @@
+@if (proyect()) {
+<article class="project-showcase">
+  <div class="project-visual">
+    <div class="img-wrapper">
+      <img src="/{{ proyect()?.imageUrl }}" alt="{{ proyect()?.title }}">
+    </div>
+
+    <div class="context-pill">
+      <span>Estas en el proyecto:</span> {{ proyect()?.title }}
+    </div>
+  </div>
+
+  <div class="project-content">
+    <header>
+      <h1 class="project-title">{{ proyect()?.title }}</h1>
+      <p class="project-brief">{{ proyect()?.breifDescription }}</p>
+    </header>
+
+    <div class="project-body">
+      <p>{{ proyect()?.description }}</p>
+
+      <a [href]="proyect()?.projectUrl" target="_blank" class="btn-visit">
+        Ver proyecto en GitHub<span class="arrow">→</span>
+      </a>
+    </div>
+
+    <hr class="divider">
+
+    <section class="details-section">
+      <h3>Resultados clave</h3>
+      <ul class="achievements-list">
+        @for (achiv of proyect()?.achivements; track achiv) {
+        <li>{{ achiv }}</li>
+        }
+      </ul>
+    </section>
+
+    <section class="details-section">
+      <h3>Tecnologías y habilidades</h3>
+      <div class="skills-grid">
+        @for (skill of proyect()?.skills; track skill) {
+        <div class="skill-tag">
+          <span class="name">{{ skill.name }}</span>
+          <!-- <span class="separator">|</span>
+          <span class="level">{{ skill.level }}%</span> -->
+        </div>
+        }
+      </div>
+    </section>
+  </div>
+</article>
+}

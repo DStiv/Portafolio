@@ -1,0 +1,11 @@
+<div class="Main">
+    <div class="left-side">
+        <h5>Experiencia Laboral</h5>
+        <app-work-experience />
+    </div>
+    <div class="right-side">
+        <h5>Educación</h5>
+        <app-academy [academyInfo]="academyService.mockAcademyInfo().certifications" />
+        <app-academy [academyInfo]="academyService.mockAcademyInfo().otherCourses" />
+    </div> 
+</div>

@@ -1,0 +1,20 @@
+<div class="Main">
+    <div class="Top">
+        <small>
+            <h5 lang="es-419"><em>{{ userData.mockUserInfo().profession }}</em></h5>
+        </small>
+    </div>
+    <div class="Profile">
+        <div class="Foto">
+            <img src="{{ userData.mockUserInfo().photo }}" alt="Foto de Perfil">
+        </div>
+        <div class="Introduction">
+            <br>
+            <h2 lang="es-419">Desarrollador Jr</h2>
+            <p class="lh-base" lang="es-419">{{ userData.mockUserInfo().aboutMe }}</p>
+        </div>
+    </div>
+    <div class="Carusel">
+        <app-carousel />
+    </div>
+</div>

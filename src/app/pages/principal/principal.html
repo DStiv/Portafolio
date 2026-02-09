@@ -1,0 +1,18 @@
+<div class="Main">
+
+</div>
+<app-header-component />
+
+@if (activeView === 'home') {
+  <app-hero />
+}
+
+@if (activeView === 'experience') {
+  <app-experience />
+}
+
+@if (activeView === 'projects') {
+  <app-projects />
+}
+
+<app-footer />

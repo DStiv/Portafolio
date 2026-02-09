@@ -1,0 +1,79 @@
+.Main {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    width: 100%;
+    min-height: 742px;
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 2px;
+    border-radius: 10px;
+}
+
+.Main .button-class {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    padding: 2rem; 
+}
+
+.Main .section {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-evenly;
+    gap: 1rem; 
+    flex-wrap: wrap; 
+}
+
+@media (max-width: 1165px) {
+    .Main {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .Main .button-class {
+        justify-content: center;
+        padding: 1.5rem;
+    }
+
+    .Main .section {
+        flex-direction: column-reverse;
+        align-items: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .Main {
+        padding: 1rem;
+    }
+
+    .Main .button-class {
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+    }
+
+    .Main .section {
+        flex-direction: column-reverse;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .Main {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .Main .button-class {
+        padding: 0.5rem;
+    }
+
+    .Main .section {
+        flex-direction: column-reverse;
+        gap: 0.25rem;
+    }
+}

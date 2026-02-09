@@ -1,0 +1,82 @@
+.Main {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    align-items: center; 
+    background-color: rgba(0, 0, 0, 0);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin: 2px;
+    border-radius: 10px;
+    border-bottom-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+
+    .Top-item-redes {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        margin: 10px 20px; 
+
+        a {
+            margin: 5px;
+            color: white;
+            transition: transform 0.2s;
+
+            &:hover {
+                transform: scale(1.1);
+            }
+        }
+    }
+
+    .Top-item-nameNavbar {
+        display: flex;
+        flex-direction: column;
+        flex: 1; 
+        min-width: 250px; 
+
+        .Name {
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            padding-bottom: 5px;
+
+            h1 {
+                font-size: clamp(1.5rem, 5vw, 2.5rem); 
+                margin: 0;
+            }
+        }
+
+        .Navbar {
+            display: flex;
+            justify-content: center;
+            gap: 15px; 
+        }
+    }
+
+    .Top-item-ButtonContanct {
+        display: flex;
+        align-items: center;
+        margin: 10px 20px;
+    }
+
+    @media (max-width: 768px) {
+        flex-direction: column; 
+        gap: 15px;
+
+        .Top-item-redes,
+        .Top-item-ButtonContanct {
+            margin: 5px 0; 
+            order: 2; 
+        }
+
+        .Top-item-nameNavbar {
+            order: 3;
+            width: 100%;
+        }
+
+        .Top-item-redes {
+            order: 1; 
+        }
+    }
+}
